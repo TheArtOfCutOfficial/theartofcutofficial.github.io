@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="description" content="Lavean Aneja — Graphic Designer & Video Editor. Explore selected video edits, client testimonials, and connect directly on WhatsApp."/>
+  <meta name="theme-color" content="#000000"/>
+  <meta property="og:title" content="Lavean Aneja — Portfolio"/>
+  <meta property="og:description" content="Graphic Designer & Video Editor. Explore selected work and connect directly on WhatsApp."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="frame.jpg"/>
   <title>Lavean Aneja &mdash; Portfolio</title>
   <style>
     /* â•â• RESET â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -15,16 +21,29 @@
       --border:       rgba(255,255,255,0.08);
       --muted:        rgba(255,255,255,0.45);
       --card:         rgba(12,12,12,0.82);
+      --safe-top:     env(safe-area-inset-top, 0px);
+      --safe-bottom:  env(safe-area-inset-bottom, 0px);
+      --safe-left:    env(safe-area-inset-left, 0px);
+      --safe-right:   env(safe-area-inset-right, 0px);
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       color: #fff;
       background: #000;
       overflow-x: hidden;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
+
+    button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
     /* â•â• LOADER â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
     #loader {
@@ -78,10 +97,76 @@
     nav {
       position: fixed; top:0; left:0; right:0; z-index: 200;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 48px;
+      padding: calc(16px + var(--safe-top)) calc(48px + var(--safe-right)) 16px calc(48px + var(--safe-left));
       background: rgba(8,8,8,0.72);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
       backdrop-filter: blur(18px) saturate(1.4);
       border-bottom: 1px solid var(--border);
+    }
+
+    .nav-right {
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 5px;
+      cursor: pointer;
+      transition: background .22s ease, border-color .22s ease;
+    }
+    .nav-toggle:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+    .nav-toggle span {
+      display: block; width: 16px; height: 1.5px;
+      background: #fff; border-radius: 2px;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: calc(70px + var(--safe-top));
+      left: calc(16px + var(--safe-left));
+      right: calc(16px + var(--safe-right));
+      z-index: 199;
+      background: rgba(12,12,12,0.96);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      flex-direction: column; gap: 4px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+      background: rgba(249,115,22,0.16);
+      color: var(--orange);
     }
 
     .nav-logo {
@@ -116,8 +201,9 @@
     /* â”€â”€ HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
     #hero {
       min-height: 100vh;
+      min-height: 100svh;
       display: flex; align-items: flex-end;
-      padding: 110px 48px 72px;
+      padding: calc(110px + var(--safe-top)) calc(48px + var(--safe-right)) 72px calc(48px + var(--safe-left));
     }
 
     .hero-inner { width:100%; display:flex; flex-direction:column; gap:0; }
@@ -128,11 +214,12 @@
     }
 
     .hero-name {
-      font-size: clamp(64px, 11vw, 150px);
+      font-size: clamp(56px, 11vw, 150px);
       font-weight: 900; line-height: .92;
       letter-spacing: -0.03em;
       text-shadow: 0 2px 40px rgba(0,0,0,0.8);
       margin-bottom: 52px;
+      overflow-wrap: break-word;
     }
 
     .hero-row {
@@ -157,7 +244,7 @@
       font-weight: 800; line-height:1.15; max-width: 320px;
     }
 
-    .btn-row { display:flex; align-items:center; gap:18px; }
+    .btn-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
 
     .btn-primary {
       background: var(--orange); color:#fff; border:none;
@@ -181,6 +268,7 @@
     /* Stat box */
     .hero-stat {
       background: rgba(14,14,14,0.85);
+      -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 20px; padding: 22px 26px;
@@ -224,6 +312,7 @@
     }
     .ticker-track {
       display:flex; white-space:nowrap;
+      will-change: transform;
       animation: marquee 28s linear infinite;
     }
     .ticker-track:hover { animation-play-state: paused; }
@@ -242,6 +331,7 @@
       display:flex; align-items:flex-start; gap:80px;
       padding: 100px 48px;
       background: rgba(8,8,8,0.88);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
     .sec-label {
@@ -366,6 +456,7 @@
       width: 100%;
       height: auto;
       max-height: 75vh;
+      max-height: 75svh;
       display: block;
       object-fit: contain;
       background: #000;
@@ -418,6 +509,7 @@
       overflow: hidden;
       box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 50px rgba(37,211,102,0.08);
       transition: border-color .3s ease, box-shadow .3s ease;
+      -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
     }
 
@@ -604,6 +696,7 @@
       padding: 28px;
       display: flex; flex-direction: column; gap: 18px;
       transition: border-color .3s, transform .3s;
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
     .testi-card:hover {
@@ -726,35 +819,49 @@
     }
     .badge-label { font-size: 11px; color: var(--muted); letter-spacing:.04em; }
     @media (max-width:900px) {
-      footer { padding: 48px 24px 24px; }
+      footer {
+        padding: 48px calc(24px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(24px + var(--safe-left));
+      }
       .footer-top { flex-direction: column; gap: 36px; }
       .footer-links-group { gap: 32px; }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
     @media (max-width:900px) {
-      nav { padding:14px 24px; }
+      nav { padding: calc(14px + var(--safe-top)) calc(20px + var(--safe-right)) 14px calc(20px + var(--safe-left)); }
       .nav-links { display:none; }
-      #hero { padding:100px 24px 60px; }
-      .hero-name { font-size: clamp(52px,13vw,80px); }
-      .hero-row { flex-direction:column; align-items:flex-start; }
-      .hero-stat { max-width:100%; width:100%; }
-      #about { flex-direction:column; gap:20px; padding:70px 24px; }
-      #brands { padding:48px 24px; }
+      .nav-toggle { display:flex; }
+      .mobile-menu { display:flex; }
+      .btn-nav { padding: 9px 16px; font-size: 12px; }
+      #hero { padding: calc(96px + var(--safe-top)) calc(20px + var(--safe-right)) 56px calc(20px + var(--safe-left)); }
+      .hero-name { font-size: clamp(46px,13vw,80px); margin-bottom: 32px; }
+      .hero-row { flex-direction:column; align-items:flex-start; gap: 24px; }
+      .hero-stat { min-width: 0; max-width:100%; width:100%; }
+      #about { flex-direction:column; gap:20px; padding:70px calc(20px + var(--safe-right)) 70px calc(20px + var(--safe-left)); }
+      #brands { padding:48px calc(20px + var(--safe-right)) 48px calc(20px + var(--safe-left)); }
       .brands-row { justify-content:center; gap:20px; }
-      #projects { padding:70px 24px; }
-      .dual-video-showcase { grid-template-columns: 1fr; gap: 32px; }
-      .video-showcase-card.is-active { transform: scale(1.02); }
-      .video-showcase-card.is-behind { transform: scale(0.96); opacity: 0.75; }
-      .proj-header { align-items:flex-start; }
+      #projects { padding:70px calc(20px + var(--safe-right)) 70px calc(20px + var(--safe-left)); }
+      .dual-video-showcase { grid-template-columns: 1fr; gap: 24px; }
+      .video-showcase-card.is-active { transform: scale(1.01); }
+      .video-showcase-card.is-behind { transform: scale(0.97); opacity: 0.78; }
+      .proj-header { align-items:flex-start; margin-bottom: 36px; }
       .sec-title { text-align:left; }
-      #contact { padding:70px 24px; }
+      #contact { padding:70px calc(20px + var(--safe-right)) 70px calc(20px + var(--safe-left)); }
       .whatsapp-card { padding: 36px 20px; border-radius: 20px; }
       .wa-name { font-size: 24px; }
-      .wa-cta-btn { width: 100%; }
+      .wa-cta-btn { width: 100%; padding: 15px 20px; font-size: 14px; }
     }
 
     @media (max-width:480px) {
-      .hero-name { font-size: clamp(44px,15vw,64px); }
+      .hero-name { font-size: clamp(40px,14.5vw,60px); }
+      .btn-nav { display:none; }
+      .wa-pills { flex-direction: column; width: 100%; }
+      .wa-pill { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track, .wa-live-dot, .badge-dot, .ld-ring { animation: none; }
+      .video-showcase-card, .testi-card, .whatsapp-card { transition: none; }
     }
   </style>
 </head>
@@ -785,8 +892,22 @@
       <a href="#testimonials">Testimonials</a>
       <a href="#contact">     Contact</a>
     </div>
-    <button class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project</button>
+    <div class="nav-right">
+      <button class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#hero" class="active">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
 
   <!-- HERO -->
   <section id="hero">
@@ -814,8 +935,8 @@
             <div class="avatar" style="background:linear-gradient(135deg,#fb7185,#e11d48)">+</div>
           </div>
           <div class="stat-btns">
-            <button class="stat-btn-sm fill">Free Consultation</button>
-            <button class="stat-btn-sm">5&#9733; Reviews</button>
+            <button class="stat-btn-sm fill" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Free Consultation</button>
+            <button class="stat-btn-sm" onclick="document.getElementById('testimonials').scrollIntoView({behavior:'smooth'})">5&#9733; Reviews</button>
           </div>
         </div>
 
@@ -878,7 +999,7 @@
       <!-- Video 1 -->
       <div class="video-showcase-card is-active" id="videoCard1" onclick="switchVideo(1)">
         <div class="video-frame-inner">
-          <video id="videoPlayer1" src="project-video-1.mp4" autoplay loop muted playsinline controls preload="auto"></video>
+          <video id="videoPlayer1" src="project-video-1.mp4" loop muted playsinline webkit-playsinline controls preload="metadata"></video>
           <div class="video-click-barrier" id="barrier1"></div>
         </div>
       </div>
@@ -886,7 +1007,7 @@
       <!-- Video 2 -->
       <div class="video-showcase-card is-behind" id="videoCard2" onclick="switchVideo(2)">
         <div class="video-frame-inner">
-          <video id="videoPlayer2" src="project-video-2.mp4" loop muted playsinline controls preload="auto"></video>
+          <video id="videoPlayer2" src="project-video-2.mp4" loop muted playsinline webkit-playsinline controls preload="metadata"></video>
           <div class="video-click-barrier" id="barrier2"></div>
         </div>
       </div>
@@ -1087,59 +1208,109 @@ let targetP = 0, currentP = 0;
 let resT = null;
 
 /* â”€â”€ Load â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let imgReady = false;
+let needsDraw = true;
+let lastVW = 0, lastVH = 0;
+
+function dismissLoader() {
+  if (loader.classList.contains('out')) return;
+  ldFill.style.width = '100%';
+  ldPct.textContent  = '100%';
+  loader.classList.add('out');
+}
+
 img.onload = async function () {
   imgW = img.naturalWidth;
   imgH = img.naturalHeight;
-  if (window.createImageBitmap) bmp = await createImageBitmap(img);
-  loadAnim(() => { loader.classList.add('out'); boot(); });
+  if (window.createImageBitmap) {
+    try { bmp = await createImageBitmap(img); } catch (_) { bmp = null; }
+  }
+  imgReady = true;
+  boot();
+  dismissLoader();
 };
+
+img.onerror = function () {
+  dismissLoader();
+  boot();
+};
+
 img.src = 'frame.jpg';
 
-function loadAnim(cb) {
-  let p = 0;
-  const id = setInterval(() => {
-    p += Math.random()*22+8;
-    if (p>=100) { p=100; clearInterval(id); setTimeout(cb,380); }
-    ldFill.style.width = p+'%';
-    ldPct.textContent  = String(Math.round(p)).padStart(3,'0')+'%';
-  }, 55);
-}
+/* Safety fallback so slow mobile networks never hang on the loader */
+setTimeout(function () {
+  if (!loader.classList.contains('out')) {
+    dismissLoader();
+    boot();
+  }
+}, 4000);
 
-/* â”€â”€ Boot â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+let booted = false;
 function boot() {
-  resize();
-  window.addEventListener('resize', ()=>{ clearTimeout(resT); resT=setTimeout(resize,80); }, {passive:true});
-  window.addEventListener('scroll', onScroll, {passive:true});
+  if (booted) return;
+  booted = true;
+  resize(true);
+  window.addEventListener('resize', () => {
+    clearTimeout(resT);
+    resT = setTimeout(() => resize(false), 100);
+  }, { passive: true });
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => resize(true), 150);
+  }, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   requestAnimationFrame(loop);
 }
 
-/* â”€â”€ Resize â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-function resize() {
-  vW  = window.innerWidth;
-  vH  = window.innerHeight;
-  dpr = Math.min(window.devicePixelRatio||1, 2);
-  canvas.width        = Math.round(vW*dpr);
-  canvas.height       = Math.round(vH*dpr);
-  canvas.style.width  = vW+'px';
-  canvas.style.height = vH+'px';
-  draw(currentP);
+function resize(force) {
+  const newW = window.innerWidth;
+  const newH = window.innerHeight;
+  /* Ignore tiny mobile address-bar height jitters during scroll */
+  if (!force && newW === lastVW && Math.abs(newH - lastVH) < 120) return;
+  lastVW = newW;
+  lastVH = newH;
+  vW  = newW;
+  vH  = newH;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width        = Math.round(vW * dpr);
+  canvas.height       = Math.round(vH * dpr);
+  canvas.style.width  = vW + 'px';
+  canvas.style.height = vH + 'px';
+  needsDraw = true;
+  if (imgReady) draw(currentP);
 }
 
-/* â”€â”€ Scroll â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function onScroll() {
-  const max = document.body.scrollHeight - window.innerHeight;
-  targetP = max>0 ? Math.max(0, Math.min(1, window.scrollY/max)) : 0;
-  topbar.style.width = (targetP*100)+'%';
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  targetP = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+  topbar.style.width = (targetP * 100) + '%';
+  needsDraw = true;
   updateNav();
 }
 
-/* â”€â”€ RAF loop â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function loop() {
   requestAnimationFrame(loop);
+  if (!imgReady) return;
+  if (prefersReducedMotion) {
+    if (needsDraw) {
+      currentP = 0;
+      draw(0);
+      needsDraw = false;
+    }
+    return;
+  }
   const d = targetP - currentP;
-  currentP += d * 0.07;
-  if (Math.abs(d)<0.0001) currentP = targetP;
-  draw(currentP);
+  if (Math.abs(d) >= 0.0001) {
+    currentP += d * 0.08;
+    needsDraw = true;
+  } else if (currentP !== targetP) {
+    currentP = targetP;
+    needsDraw = true;
+  }
+  if (needsDraw) {
+    draw(currentP);
+    needsDraw = false;
+  }
 }
 
 /* â”€â”€ Scene interpolation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -1169,6 +1340,7 @@ function getView(p) {
 
 /* â”€â”€ Draw â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function draw(p) {
+  if (!imgReady || !imgW || !imgH) return;
   const {cx,cy,zoom} = getView(p);
   const fit  = Math.min(vW/imgW, vH/imgH);
   const zw   = imgW*fit*zoom;
@@ -1185,13 +1357,13 @@ function draw(p) {
 /* â”€â”€ Nav active-link highlight â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 const sections = ['hero','about','brands','projects','testimonials','contact'];
 function updateNav(){
-  const sy = window.scrollY + vH*0.4;
+  const sy = window.scrollY + (vH || window.innerHeight)*0.4;
   let active = 'hero';
   sections.forEach(id=>{
     const el=document.getElementById(id);
     if(el && el.offsetTop<=sy) active=id;
   });
-  document.querySelectorAll('.nav-links a').forEach(a=>{
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a=>{
     a.classList.toggle('active', a.getAttribute('href')==='#'+active);
   });
 }
@@ -1237,8 +1409,54 @@ function switchVideo(activeId) {
 document.addEventListener('DOMContentLoaded', function() {
   const v1 = document.getElementById('videoPlayer1');
   const v2 = document.getElementById('videoPlayer2');
+  const card1 = document.getElementById('videoCard1');
+  const card2 = document.getElementById('videoCard2');
+  const projectsSec = document.getElementById('projects');
+
   if (v1) v1.addEventListener('play', function() { switchVideo(1); });
   if (v2) v2.addEventListener('play', function() { switchVideo(2); });
+
+  /* Only play the active video while Projects is in view for smooth mobile scrolling */
+  if ('IntersectionObserver' in window && projectsSec) {
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          if (card1 && card1.classList.contains('is-active') && v1) {
+            v1.play().catch(function(){});
+          } else if (card2 && card2.classList.contains('is-active') && v2) {
+            v2.play().catch(function(){});
+          }
+        } else {
+          if (v1) v1.pause();
+          if (v2) v2.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    observer.observe(projectsSec);
+  }
+
+  /* Mobile menu toggle */
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (navToggle && mobileMenu) {
+    function setMenuOpen(open) {
+      navToggle.classList.toggle('open', open);
+      mobileMenu.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+    }
+    navToggle.addEventListener('click', function() {
+      setMenuOpen(!mobileMenu.classList.contains('open'));
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() { setMenuOpen(false); });
+    });
+    document.addEventListener('click', function(e) {
+      if (!mobileMenu.contains(e.target) && !navToggle.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+  }
 });
 </script>
 </body>
